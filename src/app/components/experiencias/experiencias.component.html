@@ -1,0 +1,146 @@
+<div class="portafolio-fondo">
+<nav class="navbar navbar-expand-lg navbar-dark p-4 sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-uppercase" href="#home">Portafolio</a>
+     
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+    <ul class="navbar-nav d-flex gap-3 gap-lg-4">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+    </ul>
+  </div>
+  </div>
+</nav>
+
+<section id="home" class="d-flex align-items-center" style="min-height:100vh;">
+  <div class="container">
+    <div class="row align-items-center justify-content-between">
+
+      <div class="col-12 col-lg-5 d-flex justify-content-center justify-content-lg-end mb-4 mb-lg-0">
+        <img src="perfil1.png" alt="Perfil" class="img-fluid rounded-4 shadow-lg img-home" style="max-width: 600px;">
+      </div>
+
+      <div class="col-12 col-lg-6 text-center text-lg-start">
+        <h1 class="fw-bold mb-3 display-4">Hola, soy Juan José</h1>
+        <h2 class="fs-3 mb-4 text-info"><span class="typing">Estudiante de Ingeniería de software</span></h2>
+        <p class="lead mb-4">
+          Comprometido con mi formación y apasionado por la tecnología. 
+          Facilidad para aprender y mejorar continuamente mis habilidades. Busco seguir creciendo profesionalmente en el desarrollo de software.
+        </p>
+        <div class="d-flex justify-content-center justify-content-lg-start gap-3 links">
+          <a href="https://github.com/juan03-salgado" target="_blank" class="fs-3 text-white"><i class="fa-brands fa-github"></i></a>
+          <a href="https://wa.me/573217944641" target="_blank" rel="noopener noreferrer" class="fs-3 text-success"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi" class="py-5" style="min-height:100vh;">
+  <div class="container">
+    <div class="row align-items-center justify-content-between g-5 extra-gap">
+      <div class="col-12 col-xxl-7 mb-4 mb-xxl-0">
+      <h2 class="fw-bold mb-3 text-center text-lg-start">SOBRE MÍ</h2>
+        <p>
+          Soy estudiante de Ingeniería de Software, responsable, organizado y con facilidad para aprender nuevas tecnologías. 
+          Me motiva asumir nuevos retos, trabajar en equipo y seguir aprendiendo constantemente. 
+          Busco una oportunidad para aplicar mis conocimientos en desarrollo de software, fortalecer mis habilidades
+          y crecer profesionalmente en el área de la ingeniería de software.
+        </p>
+
+        <div class="mt-4">
+          <h3 class="fw-bold mb-3 text-center text-lg-start">HABILIDADES</h3>
+        <div *ngFor="let habilidad of habilidades" class="mb-3">
+          <label class="fw-bold">{{ habilidad.nombre }}</label>
+        <div class="progress" style="height: 5px;">
+          <div class="progress-bar" [ngClass]="habilidad.color" role="progressbar" [style.width.%]="habilidad.nivel"></div>
+        </div>
+      </div>
+  </div>
+</div>
+      <div class="col-12 col-xxl-5 d-flex justify-content-center mb-4 mb-xxl-0">
+        <img src="perfil2.png" alt="Sobre mi" class="img-fluid rounded-4 shadow-lg ms-lg-5 hover-zoom" style="max-width: 500px;">
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="d-flex align-items-center" style="min-height:100vh;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3">MIS SERVICIOS</h2>
+    <p class="mb-5">
+      Ofrezco mis conocimientos en desarrollo web y software, aplicando buenas prácticas,
+      diseño limpio y herramientas modernas para construir soluciones funcionales.
+    </p>
+    <div class="row g-4 justify-content-center align-items-stretch">
+      <div class="col-6 col-sm-4 col-md-3" *ngFor="let habilidad of habilidades">
+        <div class="p-4 border rounded h-100">
+          <div>
+            <i *ngFor="let icon of habilidad.icono" class="{{icon}} fs-1 me-0"></i>
+            <h6 class="mt-2">{{habilidad.nombre}}</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" class="py-5" style="min-height:100vh;">
+  <div class="container my-4">
+    <h1 class="fw-bold mb-5 text-center">PROYECTOS PERSONALES</h1>
+  <div class="row g-4 justify-content-center mx-0">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let experiencia of experiencias | paginate: { itemsPerPage: 4, currentPage: p}">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body d-flex flex-column">
+          <h4 class="card-title text-info text-uppercase lh-lg text-center">
+            {{ experiencia.titulo }}
+          </h4>
+            <p class="card-text text-justify mt-2">
+              {{ experiencia.descripcion }}
+            </p>
+          <p class="card-text text-justify mt-auto">
+            <strong>Tecnologías: </strong>{{ experiencia.tecnologias }}
+          </p>
+        </div>
+      </div>  
+    </div>
+  </div>
+  <div class="w-100 text-center my-4">
+    <pagination-controls (pageChange)="p = $event" [responsive]="true" previousLabel="Anterior" 
+    nextLabel="Siguiente" class="justify-content-center custom-pagination">
+  </pagination-controls>
+  </div>
+
+  <div class="d-flex justify-content-center my-5">
+    <a class="btn btn-success bi-gear" [routerLink]="['/admin-experiencias']"> Administrar</a>
+  </div>
+</div>
+</section>
+<footer class="text-center py-4 mt-auto">
+  <div class="mb-2">
+    <span class="text-white">Contactame aqui:</span>
+  </div>
+  <div class="mb-3">
+      <a href="https://github.com/juan03-salgado" target="_blank" class="fs-4 mx-2 text-white">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="https://wa.me/573217944641" target="_blank" class="fs-4 mx-2 text-success">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+  <p class="mb-0 text-white-50">
+    © 2025 Juan José Salgado Vidal — Todos los derechos reservados.
+  </p>
+</footer>
+</div>
+
+
+
+

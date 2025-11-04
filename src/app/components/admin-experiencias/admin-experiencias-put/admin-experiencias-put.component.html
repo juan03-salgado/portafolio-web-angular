@@ -1,0 +1,28 @@
+<div class="admin-fondo">
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-lg p-4 w-100" style="max-width: 700px; background-color: #17a7d33f; border: 2px solid #28a792;">
+    <h3 style="color: #198754; text-shadow: 1px 1px 0 #6c757d; text-align: center; font-family: sans-serif;">Actualizar proyecto</h3>
+    
+    <form>
+      <div class="mb-3">
+        <label for="titulo" class="form-label fw-semibold">Titulo del proyecto</label>
+        <input [(ngModel)]="titulo"type="text" class="form-control" style="border: 2px solid #28a792;" id="titulo" name="titulo">
+      </div>
+
+      <div class="mb-3">
+        <label for="descripcion" class="form-label fw-semibold">Descripción</label>
+        <textarea [(ngModel)]="descripcion" class="form-control" style="border: 2px solid #28a792;" id="descripcion" name="descripcion"></textarea>
+      </div>
+    
+      <div class="mb-3">
+        <label for="tecnologias" class="form-label fw-semibold">Tecnologias</label>
+        <textarea [(ngModel)]="tecnologias" class="form-control" style="border: 2px solid #28a792;" id="tecnologias" name="tecnologias"></textarea>
+      </div>
+    
+      <div class="d-flex justify-content-between">  
+        <button type="button" class="btn btn-primary" (click)="updateExperiencia()">Actualizar</button>
+        <a class="btn btn-secondary" [routerLink]="['/admin-experiencias']">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>    
